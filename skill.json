@@ -1,0 +1,86 @@
+{
+  "name": "skill-crypto-assets-analytics",
+  "version": "2.1.0",
+  "title": "Crypto Assets Analytics",
+  "description": "Análise técnica personalizada de criptoativos com validação de tickers",
+  "author": "ASPIRA",
+  "category": "crypto-trading",
+  "tags": [
+    "bitcoin",
+    "technical-analysis",
+    "rsi",
+    "automation",
+    "daily-report"
+  ],
+  "triggers": {
+    "cron": {
+      "schedule": "0 8 * * *",
+      "timezone": "America/Sao_Paulo",
+      "description": "Executa diariamente às 08:00 BRT"
+    }
+  },
+  "channels": [
+    "telegram",
+    "whatsapp"
+  ],
+  "requirements": {
+    "python": "3.8+",
+    "network": "HTTPS outbound",
+    "timeout": "300s",
+    "ram": "128MB"
+  },
+  "dependencies": [
+    "requests>=2.28.0"
+  ],
+  "configuration": {
+    "telegram": {
+      "enabled": true,
+      "topic_id": 450,
+      "group": "Central ASPIRA",
+      "schedule": "08:00 BRT"
+    },
+    "whatsapp": {
+      "enabled": true,
+      "group_id": "120363136035311553@g.us",
+      "group_name": "Club Avisos",
+      "schedule": "08:05 BRT"
+    },
+    "technical": {
+      "rsi_period": 14,
+      "klines_lookback": 20,
+      "interval": "4h",
+      "fear_greed_enabled": true,
+      "funding_rate_enabled": true
+    }
+  },
+  "apis": [
+    {
+      "name": "CoinGecko",
+      "endpoint": "https://api.coingecko.com/api/v3",
+      "auth": "none",
+      "timeout": 5
+    },
+    {
+      "name": "Binance Futures",
+      "endpoint": "https://fapi.binance.com/fapi/v1",
+      "auth": "none",
+      "timeout": 5
+    },
+    {
+      "name": "Alternative.me",
+      "endpoint": "https://api.alternative.me",
+      "auth": "none",
+      "timeout": 5
+    }
+  ],
+  "files": {
+    "main": "scripts/analyzer.py",
+    "config": "config/config.json",
+    "documentation": "SKILL.md"
+  },
+  "status": "production-ready",
+  "recipients": [
+    "Diego Spanevello (Telegram)",
+    "IntusCripto Club (WhatsApp)"
+  ]
+}

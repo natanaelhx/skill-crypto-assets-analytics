@@ -1,0 +1,124 @@
+{
+  "skill": "btc-analyst-diario",
+  "version": "1.0.0",
+  "enabled": true,
+  "schedule": {
+    "timezone": "America/Sao_Paulo",
+    "cron": "0 8 * * *",
+    "description": "Diariamente às 08:00 BRT"
+  },
+  "data_collection": {
+    "apis": {
+      "coingecko": {
+        "price_endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_vol=true&include_market_cap=true&include_market_cap_change_24h=true",
+        "global_endpoint": "https://api.coingecko.com/api/v3/global",
+        "timeout": 5,
+        "retry_attempts": 2
+      },
+      "binance": {
+        "klines_endpoint": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=4h&limit=20",
+        "funding_endpoint": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=1",
+        "timeout": 5,
+        "retry_attempts": 2
+      },
+      "fear_greed": {
+        "endpoint": "https://api.alternative.me/fng/",
+        "timeout": 5,
+        "retry_attempts": 2
+      }
+    },
+    "total_timeout": 30,
+    "parallel": false,
+    "cache_ttl": 3600
+  },
+  "technical_analysis": {
+    "rsi": {
+      "period": 14,
+      "enabled": true,
+      "thresholds": {
+        "oversold": 30,
+        "overbought": 70
+      }
+    },
+    "support_resistance": {
+      "enabled": true,
+      "lookback_candles": 20,
+      "method": "minmax"
+    },
+    "volume_analysis": {
+      "enabled": true,
+      "lookback_candles": 20,
+      "method": "ratio"
+    },
+    "trend": {
+      "enabled": true,
+      "method": "close_comparison"
+    }
+  },
+  "analysis": {
+    "bull_case": {
+      "enabled": true,
+      "weight": 1.0,
+      "include_target": true,
+      "include_confidence": true
+    },
+    "bear_case": {
+      "enabled": true,
+      "weight": 1.0,
+      "include_target": true,
+      "include_risk": true
+    },
+    "decision": {
+      "enabled": true,
+      "threshold_confidence": 50,
+      "options": ["COMPRAR", "AGUARDAR", "EVITAR"]
+    }
+  },
+  "delivery": {
+    "telegram": {
+      "enabled": true,
+      "channel": "telegram",
+      "chat_id": "ASPIRA_TRADING_GROUP",
+      "topic_id": 450,
+      "schedule": "08:00 BRT",
+      "format": "markdownv2",
+      "include_timestamp": true,
+      "include_disclaimer": true
+    },
+    "whatsapp": {
+      "enabled": true,
+      "channel": "whatsapp",
+      "group_id": "120363136035311553@g.us",
+      "group_name": "Club Avisos",
+      "schedule": "08:05 BRT",
+      "format": "markdown",
+      "include_timestamp": true,
+      "include_disclaimer": true,
+      "delay_after_telegram": 300
+    },
+    "file_output": {
+      "enabled": true,
+      "path": "/tmp/btc_analysis.json",
+      "format": "json"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "/tmp/btc_analyst_diario.log",
+    "max_size_mb": 10,
+    "keep_days": 30
+  },
+  "error_handling": {
+    "on_api_failure": "skip_metric",
+    "on_timeout": "use_fallback",
+    "on_delivery_failure": "retry_3x",
+    "retry_delay_seconds": 5
+  },
+  "feature_flags": {
+    "use_claude_analysis": true,
+    "use_web_search_for_news": false,
+    "include_market_dominance": true,
+    "include_funding_rate": true,
+    "include_fear_greed": true
+  }
+}
